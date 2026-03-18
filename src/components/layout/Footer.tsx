@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import styles from './Footer.module.css';
 import Link from 'next/link';
 
@@ -9,7 +10,21 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div>
-          <h3 className={styles.brand}>Diamond Institute</h3>
+          <div className={styles.brand}>
+            <div className={styles.footerLogoWrapper}>
+              <Image
+                src="/diamond-logo.png"
+                alt="Diamond Institute Logo"
+                width={36}
+                height={36}
+                className={styles.footerLogoImage}
+              />
+            </div>
+            <div className={styles.brandTexts}>
+              <span className={styles.brandName}>Diamond Institute</span>
+              <span className={styles.brandSub}>of Management</span>
+            </div>
+          </div>
           <p className={styles.desc}>
             Empowering students to achieve their full potential through world-class education and industry-aligned programs.
           </p>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './Navbar.module.css';
 import { Button } from '@/components/ui/Button';
 
@@ -32,8 +33,19 @@ export const Navbar = () => {
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={`container ${styles.navContainer}`}>
         <Link href="/" className={styles.logo}>
-          <span className={styles.logomark}>GL</span>
-          <span className={styles.logotext}>Bajaj Institute</span>
+          <div className={styles.logoImageWrapper}>
+            <Image
+              src="/diamond-logo.png"
+              alt="Diamond Institute Logo"
+              width={40}
+              height={40}
+              className={styles.logoImage}
+            />
+          </div>
+          <div className={styles.logoTexts}>
+            <span className={styles.logotext}>Diamond Institute</span>
+            <span className={styles.logosub}>of Management</span>
+          </div>
         </Link>
         
         <nav className={styles.navLinks}>
