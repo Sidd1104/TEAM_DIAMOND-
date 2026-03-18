@@ -60,7 +60,7 @@ export const Hero = () => {
         <div className={styles.badge}>🎓 Admissions Open 2026-27</div>
         <h1 className={styles.title}>
           Forge Your Future at
-          <span className={styles.highlight}> GL Bajaj</span>
+          <span className={styles.highlight}> Diamond Institute</span>
         </h1>
         <p className={styles.subtitle}>
           Premium education, world-class infrastructure, and a launchpad for your career.

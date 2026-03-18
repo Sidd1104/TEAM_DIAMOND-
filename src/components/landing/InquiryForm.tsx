@@ -155,7 +155,7 @@ export const InquiryForm = () => {
             </div>
             <div className={styles.contactInfo}>
               <div className={styles.infoItem}>
-                <strong>Email:</strong> admission@glbajaj.edu
+                <strong>Email:</strong> admission@diamondinstitute.edu
               </div>
               <div className={styles.infoItem}>
                 <strong>Phone:</strong> +91 8000 000 000

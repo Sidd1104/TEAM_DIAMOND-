@@ -9,7 +9,7 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div>
-          <h3 className={styles.brand}>GL Bajaj Institute</h3>
+          <h3 className={styles.brand}>Diamond Institute</h3>
           <p className={styles.desc}>
             Empowering students to achieve their full potential through world-class education and industry-aligned programs.
           </p>
@@ -30,7 +30,7 @@ export const Footer = () => {
         </div>
       </div>
       <div className={styles.bottom}>
-        <p>&copy; {new Date().getFullYear()} GL Bajaj Institute of Management. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Diamond Institute of Management. All rights reserved.</p>
       </div>
     </footer>
   );

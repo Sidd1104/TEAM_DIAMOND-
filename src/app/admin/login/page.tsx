@@ -70,7 +70,7 @@ export default function AdminLogin() {
             name="email"
             value={credentials.email}
             onChange={handleChange}
-            placeholder="admin@glbajaj.edu"
+            placeholder="admin@diamondinstitute.edu"
           />
           <Input 
             label="Password"

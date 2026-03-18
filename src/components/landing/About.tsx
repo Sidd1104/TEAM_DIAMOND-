@@ -31,7 +31,7 @@ export const About = () => {
     <section className={styles.aboutSection} id="about">
       <div className="container">
         <div className={styles.header}>
-          <h2 className={styles.title}>Why Choose GL Bajaj?</h2>
+          <h2 className={styles.title}>Why Choose Diamond Institute?</h2>
           <p className={styles.subtitle}>Empowering minds and shaping the leaders of tomorrow.</p>
         </div>
         

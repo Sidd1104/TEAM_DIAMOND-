@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     const userCount = await User.countDocuments();
     if (userCount === 0) {
       const passwordHash = await bcrypt.hash('admin123', 10);
-      await User.create({ email: 'admin@glbajaj.edu', passwordHash, role: 'Admin' });
+      await User.create({ email: 'admin@diamondinstitute.edu', passwordHash, role: 'Admin' });
     }
 
     const user = await User.findOne({ email });

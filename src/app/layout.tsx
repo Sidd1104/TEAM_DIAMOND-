@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'GL Bajaj Institute of Management | Admission Portal',
+  title: 'Diamond Institute of Management | Admission Portal',
   description: 'Premium Lead Management System and Admission Portal',
 };
 
