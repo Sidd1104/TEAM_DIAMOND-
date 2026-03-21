@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/lib/firebase';
-import { doc, updateDoc, getDoc, Timestamp } from 'firebase/firestore';
 import { verifyToken } from '@/lib/jwt';
+
+const BACKEND_URL = 'http://localhost:8080/api/leads';
 
 function isAuthenticated(req: NextRequest) {
   const token = req.cookies.get('admin_token')?.value;
@@ -26,37 +26,28 @@ export async function PATCH(
       return NextResponse.json({ error: 'Status is required' }, { status: 400 });
     }
 
-    const validStatuses = ['New', 'Contacted', 'Converted', 'Closed'];
-    if (!validStatuses.includes(status)) {
-      return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
-    }
-
-    const docRef = doc(db, 'leads', id);
-    const docSnap = await getDoc(docRef);
-
-    if (!docSnap.exists()) {
-      return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
-    }
-
-    await updateDoc(docRef, {
-      status,
-      updatedAt: Timestamp.now(),
+    const response = await fetch(`${BACKEND_URL}/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
     });
 
-    const updatedDoc = await getDoc(docRef);
-    const data = updatedDoc.data();
+    if (!response.ok) {
+        return NextResponse.json({ error: 'Failed to update lead in backend' }, { status: response.status });
+    }
+
+    const updatedLead = await response.json();
 
     return NextResponse.json({
       success: true,
       data: {
-        _id: id,
-        ...data,
-        createdAt: data?.createdAt?.toDate?.()?.toISOString(),
-        updatedAt: data?.updatedAt?.toDate?.()?.toISOString(),
+        ...updatedLead,
+        _id: updatedLead.id,
       },
     });
   } catch (error) {
     console.error('Update Lead Status Error:', error);
-    return NextResponse.json({ error: 'Failed to update lead' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
+
